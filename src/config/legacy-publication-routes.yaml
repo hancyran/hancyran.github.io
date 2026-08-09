@@ -1,0 +1,10 @@
+- source: /jekyll/update/2021/07/25/rpnet.html
+  destination: /publications/learning-inner-group-relations-on-point-clouds/
+- source: /jekyll/update/2022/01/28/pointmlp.html
+  destination: /publications/rethinking-network-design-and-local-geometry-in-point-cloud/
+- source: /jekyll/update/2022/03/28/repsurf.html
+  destination: /publications/surface-representation-for-point-clouds/
+- source: /jekyll/update/2023/02/28/geomae.html
+  destination: /publications/geomae-masked-geometric-target-prediction/
+- source: /jekyll/update/2024/04/02/lidm.html
+  destination: /publications/towards-realistic-scene-generation-with-lidar-diffusion-models/

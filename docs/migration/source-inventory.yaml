@@ -1,0 +1,133 @@
+version: 1
+scope: Current repository-owned Jekyll content, configuration, domain file, CV, PDFs, and usable image media only.
+expectedCounts:
+  profile: 1
+  publications: 5
+  education: 2
+  experience: 4
+  awards: 4
+  services: 2
+  talks: 1
+  qualifications: 2
+  projects: 0
+  teaching: 0
+sources:
+  - source: _config.yml
+    destinations:
+      - src/config/site.yaml
+      - src/content/profile/haoxi-ran.md
+    retained: name, description/tagline, email, portrait reference, GitHub URL, Twitter URL
+  - source: index.html
+    destinations:
+      - src/config/site.yaml
+      - src/content/profile/haoxi-ran.md
+      - src/content/services/conference-reviewer.yaml
+      - src/content/services/journal-reviewer.yaml
+      - src/content/talks/university-of-liverpool.yaml
+    retained: email, GitHub, Google Scholar, CV, LinkedIn, Twitter, reviewer lists, invited talk
+  - source: CNAME
+    destinations:
+      - public/CNAME
+    retained: exact hostname
+  - source: _posts/publication/2020-11-29-RPNet.markdown
+    destination: src/content/publications/learning-inner-group-relations-on-point-clouds.md
+    legacy: /jekyll/update/2021/07/25/rpnet.html
+    canonical: /publications/learning-inner-group-relations-on-point-clouds/
+    media:
+      - /media/images/rpnet-classification-results.png
+      - /media/images/rpnet-segmentation-results.png
+  - source: _posts/publication/2021-10-01-PointMLP.markdown
+    destination: src/content/publications/rethinking-network-design-and-local-geometry-in-point-cloud.md
+    legacy: /jekyll/update/2022/01/28/pointmlp.html
+    canonical: /publications/rethinking-network-design-and-local-geometry-in-point-cloud/
+    media:
+      - /media/images/pointmlp-architecture.png
+  - source: _posts/publication/2022-03-01-RepSurf.markdown
+    destination: src/content/publications/surface-representation-for-point-clouds.md
+    legacy: /jekyll/update/2022/03/28/repsurf.html
+    canonical: /publications/surface-representation-for-point-clouds/
+    media: []
+  - source: _posts/publication/2023-01-01-GeoMAE.markdown
+    destination: src/content/publications/geomae-masked-geometric-target-prediction.md
+    legacy: /jekyll/update/2023/02/28/geomae.html
+    canonical: /publications/geomae-masked-geometric-target-prediction/
+    media: []
+  - source: _posts/publication/2024-04-01-LiDM.markdown
+    destination: src/content/publications/towards-realistic-scene-generation-with-lidar-diffusion-models.md
+    legacy: /jekyll/update/2024/04/02/lidm.html
+    canonical: /publications/towards-realistic-scene-generation-with-lidar-diffusion-models/
+    media: []
+    note: Frontmatter authors and Markdown Authors body are intentionally retained as two differing owned source values.
+  - source: _posts/education/2020-06-01-scu.markdown
+    destination: src/content/education/bachelor-of-engineering.yaml
+  - source: _posts/education/2021-06-01-cmu.markdown
+    destination: src/content/education/master-of-science.yaml
+  - source: _posts/experience/2019-07-01-megvii.markdown
+    destination: src/content/experience/megvii-research-intern.yaml
+  - source: _posts/experience/2020-07-01-scu.markdown
+    destination: src/content/experience/sichuan-university-research-assistant.yaml
+  - source: _posts/experience/2021-07-26-youtu.markdown
+    destination: src/content/experience/tencent-youtu-research-intern.yaml
+  - source: _posts/experience/2021-08-25-smilelab.markdown
+    destination: src/content/experience/smilelab-research-assistant.yaml
+  - source: _posts/awards/2019-06-01-TencentComp.markdown
+    destination: src/content/awards/tencent-algorithm-competition-2019.yaml
+  - source: _posts/awards/2020-06-01-TencentComp.markdown
+    destination: src/content/awards/tencent-algorithm-competition-2020.yaml
+  - source: _posts/awards/2020-06-30-SCUThesis.markdown
+    destination: src/content/awards/best-thesis-award.yaml
+  - source: _posts/awards/2021-11-15-TencentAward.markdown
+    destination: src/content/awards/technical-construction-award.yaml
+  - source: _posts/test/2020-10-01-GRE.markdown
+    destination: src/content/qualifications/gre.yaml
+  - source: _posts/test/2020-10-18-TOEFL.markdown
+    destination: src/content/qualifications/toefl.yaml
+documents:
+  - source: assets/Curriculum_Vitae.pdf
+    destination: public/media/documents/curriculum-vitae.pdf
+    policy: byte-for-byte copy; original retained
+  - source: assets/paper/lidar_diffusion.pdf
+    destination: public/media/documents/lidar-diffusion-paper.pdf
+    policy: byte-for-byte copy; original retained and not substituted for any frontmatter link
+media:
+  - source: assets/images/portrait.jpg
+    id: portrait
+    binding: profile portrait
+  - source: assets/images/cover_fall.jpg
+    id: cover-fall
+    binding: prepared owned media; not attached to an unrelated record
+  - source: assets/images/cover_winter.jpg
+    id: cover-winter
+    binding: prepared owned media; not attached to an unrelated record
+  - source: assets/images/favicon.jpg
+    id: legacy-favicon
+    binding: prepared owned media; not attached to an unrelated record
+  - source: favicon.ico
+    id: root-favicon
+    binding: prepared owned media; not attached to an unrelated record
+  - source: assets/posts/pointmlp.png
+    id: pointmlp-architecture
+    binding: PointMLP publication
+  - source: assets/posts/rin.jpg
+    id: human-reconstruction-results
+    binding: prepared owned media; not attached to an unrelated record
+  - source: assets/posts/rpnet_cls_result.png
+    id: rpnet-classification-results
+    binding: RPNet publication
+  - source: assets/posts/rpnet_seg_result.png
+    id: rpnet-segmentation-results
+    binding: RPNet publication
+  - source: assets/posts/sepnet.jpg
+    id: point-surface-results
+    binding: prepared owned media; not attached to an unrelated record
+  
+intentionalOmissions:
+  - source: about.md
+    reason: Unmodified upstream Jekyll-theme boilerplate, not the current owner's profile content.
+  - source: _posts/publication/2020-11-29-RPNet.markdown
+    value: /assets/posts/rpnet.jpg
+    reason: Referenced file is absent; no replacement was downloaded or invented. Existing owned RPNet result images are explicitly bound instead.
+  - source: publication frontmatter ratio fields and RepSurf label field
+    reason: Retained in this inventory as provenance; the approved strict publication contract has no acceptance-rate or presentation-label field, and values were not folded into a different semantic field.
+  - source: legacy Jekyll layouts, Sass, JavaScript, feed, sitemap, robots, and pagination markup
+    reason: Presentation/runtime artifacts are superseded by the clean-room Astro implementation and are not owned-content records or user media.

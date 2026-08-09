@@ -1,0 +1,64 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { absoluteUrl, siteConfig, themeConfig } from "../lib/config";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  image?: string | undefined;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+  image,
+  jsonLd,
+} = Astro.props;
+const pageTitle = title === siteConfig.name ? title : `${title} — ${siteConfig.name}`;
+const canonical = absoluteUrl(canonicalPath);
+const ogImage = image ? absoluteUrl(image) : undefined;
+const cssTokens = [
+  `--color-bg:${themeConfig.colors.background}`,
+  `--color-ink:${themeConfig.colors.foreground}`,
+  `--color-accent:${themeConfig.colors.accent}`,
+  `--color-coral:${themeConfig.colors.notation}`,
+  `--base-size:${themeConfig.typography.baseSize}px`,
+  `--line-height:${themeConfig.typography.lineHeight}`,
+  `--container:${themeConfig.layout.maxWidth}px`,
+  `--profile-column:${themeConfig.layout.profileColumn}px`,
+  `--section-space:${themeConfig.spacing.section}px`,
+  `--item-space:${themeConfig.spacing.item}px`,
+  `--wide-breakpoint:${themeConfig.breakpoints.wide}px`,
+  `--media-ratio:${themeConfig.media.aspectRatio}`,
+].join(";");
+---
+
+<!doctype html>
+<html lang="en" style={cssTokens}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <Footer />
+  </body>
+</html>

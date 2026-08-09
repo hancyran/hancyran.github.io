@@ -1,0 +1,46 @@
+---
+import LinkButton from "./LinkButton.astro";
+import Media from "./Media.astro";
+
+interface Props {
+  project: {
+    id: string;
+    data: {
+      slug: string;
+      title: string;
+      date?: string | undefined;
+      summary: string;
+      media: Array<{ type: "image" | "video"; src: string; alt: string; poster?: string | undefined; caption?: string | undefined }>;
+    };
+  };
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const primaryMedia = project.data.media[0];
+---
+
+<article class:list={["project", { reverse: index % 2 === 1 }]}>
+  <div class="project-media">{primaryMedia && <Media media={primaryMedia} />}</div>
+  <div class="project-copy">
+    <p class="eyebrow">Project {String(index + 1).padStart(2, "0")}</p>
+    <h3>{project.data.title}</h3>
+    <p>{project.data.summary}</p>
+    <LinkButton href={`/projects/${project.data.slug}/`} label="Read project" external={false} />
+  </div>
+</article>
+
+<style>
+  .project { align-items: center; display: grid; gap: clamp(var(--space-4), 6vw, var(--space-7)); grid-template-columns: minmax(0, 1.4fr) minmax(15rem, .7fr); padding-block: var(--space-5); }
+  .project + .project { border-top: 1px solid var(--color-rule); }
+  .reverse .project-media { order: 2; }
+  .project-copy { max-inline-size: 30rem; }
+  .eyebrow { color: var(--color-coral); font-family: var(--font-sans); font-size: var(--step--2); font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+  h3 { font-size: var(--step-3); margin-block: var(--space-2); }
+  p:not(.eyebrow) { color: var(--color-muted); }
+  @media (max-width: 56.249rem) {
+    .project { align-items: start; grid-template-columns: 1fr; }
+    .reverse .project-media { order: initial; }
+    .project-copy { max-inline-size: none; }
+  }
+</style>

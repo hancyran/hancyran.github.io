@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "cover-fall",
+      "type": "image",
+      "source": "assets/images/cover_fall.jpg",
+      "alt": "Autumn trees beside a sunlit path",
+      "width": 1024,
+      "height": 201,
+      "outputs": [
+        "/media/images/cover-fall.avif",
+        "/media/images/cover-fall.webp",
+        "/media/images/cover-fall.png"
+      ]
+    },
+    {
+      "id": "cover-winter",
+      "type": "image",
+      "source": "assets/images/cover_winter.jpg",
+      "alt": "Snow-covered field and trees surrounding a small building",
+      "width": 1600,
+      "height": 314,
+      "outputs": [
+        "/media/images/cover-winter.avif",
+        "/media/images/cover-winter.webp",
+        "/media/images/cover-winter.png"
+      ]
+    },
+    {
+      "id": "curriculum-vitae",
+      "type": "document",
+      "source": "assets/Curriculum_Vitae.pdf",
+      "outputs": [
+        "/media/documents/curriculum-vitae.pdf"
+      ]
+    },
+    {
+      "id": "human-reconstruction-results",
+      "type": "image",
+      "source": "assets/posts/rin.jpg",
+      "alt": "Human reconstruction comparison grid using colored point clouds",
+      "width": 500,
+      "height": 1084,
+      "outputs": [
+        "/media/images/human-reconstruction-results.avif",
+        "/media/images/human-reconstruction-results.webp",
+        "/media/images/human-reconstruction-results.png"
+      ]
+    },
+    {
+      "id": "legacy-favicon",
+      "type": "image",
+      "source": "assets/images/favicon.jpg",
+      "alt": "Stylized gray dog illustration",
+      "width": 512,
+      "height": 512,
+      "outputs": [
+        "/media/images/legacy-favicon.avif",
+        "/media/images/legacy-favicon.webp",
+        "/media/images/legacy-favicon.png"
+      ]
+    },
+    {
+      "id": "lidar-diffusion-paper",
+      "type": "document",
+      "source": "assets/paper/lidar_diffusion.pdf",
+      "outputs": [
+        "/media/documents/lidar-diffusion-paper.pdf"
+      ]
+    },
+    {
+      "id": "point-surface-results",
+      "type": "image",
+      "source": "assets/posts/sepnet.jpg",
+      "alt": "Point-cloud surface reconstruction examples for household objects",
+      "width": 996,
+      "height": 1093,
+      "outputs": [
+        "/media/images/point-surface-results.avif",
+        "/media/images/point-surface-results.webp",
+        "/media/images/point-surface-results.png"
+      ]
+    },
+    {
+      "id": "pointmlp-architecture",
+      "type": "image",
+      "source": "assets/posts/pointmlp.png",
+      "alt": "PointMLP architecture diagram with geometric affine and residual point blocks",
+      "width": 1600,
+      "height": 702,
+      "outputs": [
+        "/media/images/pointmlp-architecture.avif",
+        "/media/images/pointmlp-architecture.webp",
+        "/media/images/pointmlp-architecture.png"
+      ]
+    },
+    {
+      "id": "portrait",
+      "type": "image",
+      "source": "assets/images/portrait.jpg",
+      "alt": "Portrait of Haoxi Ran wearing a light-colored hoodie",
+      "width": 1600,
+      "height": 1600,
+      "outputs": [
+        "/media/images/portrait.avif",
+        "/media/images/portrait.webp",
+        "/media/images/portrait.png"
+      ]
+    },
+    {
+      "id": "root-favicon",
+      "type": "image",
+      "source": "favicon.ico",
+      "alt": "Blue square icon with a black letter H",
+      "width": 32,
+      "height": 32,
+      "outputs": [
+        "/media/images/root-favicon.avif",
+        "/media/images/root-favicon.webp",
+        "/media/images/root-favicon.png"
+      ]
+    },
+    {
+      "id": "rpnet-classification-results",
+      "type": "image",
+      "source": "assets/posts/rpnet_cls_result.png",
+      "alt": "RPNet classification accuracy comparison table",
+      "width": 586,
+      "height": 487,
+      "outputs": [
+        "/media/images/rpnet-classification-results.avif",
+        "/media/images/rpnet-classification-results.webp",
+        "/media/images/rpnet-classification-results.png"
+      ]
+    },
+    {
+      "id": "rpnet-segmentation-results",
+      "type": "image",
+      "source": "assets/posts/rpnet_seg_result.png",
+      "alt": "RPNet semantic segmentation comparison table",
+      "width": 496,
+      "height": 412,
+      "outputs": [
+        "/media/images/rpnet-segmentation-results.avif",
+        "/media/images/rpnet-segmentation-results.webp",
+        "/media/images/rpnet-segmentation-results.png"
+      ]
+    }
+  ]
+}

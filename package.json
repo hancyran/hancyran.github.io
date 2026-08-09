@@ -1,0 +1,30 @@
+{
+  "name": "haoxi-ran-academic-homepage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "content:validate": "node --import tsx scripts/content-validate.mjs",
+    "media:prepare": "node scripts/media-prepare.mjs",
+    "test:site": "node --test tests/e2e/site-contract.test.mjs",
+    "test:e2e": "playwright test",
+    "links:check": "node scripts/link-check.mjs",
+    "test:migration": "node --test tests/migration/*.test.mjs tests/media/*.test.mjs",
+    "test:unit": "node --import tsx --test tests/content/*.test.mjs tests/unit/*.test.mjs",
+    "validate": "npm run content:validate && npm run test:unit && npm run test:migration && npm run test:site && npm run media:prepare -- --check && ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.13.2",
+    "sharp": "^0.34.3",
+    "typescript": "^5.9.2",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "axe-core": "^4.13.0",
+    "tsx": "^4.20.4"
+  }
+}

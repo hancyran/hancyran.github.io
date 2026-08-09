@@ -1,0 +1,45 @@
+---
+import YAML from "yaml";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import legacyRouteSource from "../../../config/legacy-publication-routes.yaml?raw";
+
+interface LegacyRoute { source: string; destination: string; }
+
+export function getStaticPaths() {
+  const parsed = YAML.parse(legacyRouteSource);
+  if (!Array.isArray(parsed)) throw new Error("Legacy publication route map must be an array");
+  const routes = parsed.map((entry, index) => {
+    if (!entry || typeof entry !== "object" || Object.keys(entry).sort().join(",") !== "destination,source") {
+      throw new Error(`Legacy publication route ${index} has an invalid shape`);
+    }
+    if (typeof entry.source !== "string" || !/^\/jekyll\/update\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\.html$/.test(entry.source)) {
+      throw new Error(`Legacy publication route ${index} has an invalid source`);
+    }
+    if (typeof entry.destination !== "string" || !/^\/publications\/[a-z0-9-]+\/$/.test(entry.destination)) {
+      throw new Error(`Legacy publication route ${index} has an invalid destination`);
+    }
+    return entry as LegacyRoute;
+  });
+  return routes.map((route) => ({
+    params: { legacy: route.source.slice("/jekyll/update/".length) },
+    props: { route },
+  }));
+}
+
+interface Props { route: LegacyRoute; }
+const { route } = Astro.props;
+---
+
+<BaseLayout title="Publication moved" description="This publication has a new canonical address." canonicalPath={route.destination}>
+  <article class="legacy shell">
+    <p class="eyebrow">Legacy publication address</p>
+    <h1>This publication has moved.</h1>
+    <p>The permanent page is available at <a href={route.destination}>{route.destination}</a>.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .legacy { min-block-size: 60vh; padding-block: var(--space-7); }
+  .eyebrow { color: var(--color-coral); font-size: var(--step--2); font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: var(--step-4); }
+</style>

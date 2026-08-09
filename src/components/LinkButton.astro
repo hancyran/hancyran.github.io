@@ -1,0 +1,33 @@
+---
+interface Props {
+  href: string;
+  label?: string;
+  external?: boolean;
+}
+
+const { href, label, external = /^https?:\/\//.test(href) } = Astro.props;
+---
+
+<a class="link-button" href={href} rel={external ? "noreferrer" : undefined}>
+  <span>{label}<slot /></span>
+  <span aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .link-button {
+    align-items: center;
+    border-bottom: 1px solid currentColor;
+    color: var(--color-accent);
+    display: inline-flex;
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    font-weight: 700;
+    gap: var(--space-1);
+    letter-spacing: .04em;
+    padding-block: .22em;
+    text-decoration: none;
+  }
+  .link-button span:last-child { transition: transform var(--duration-fast) var(--ease-standard); }
+  .link-button:hover span:last-child { transform: translate(.18em, -.18em); }
+  @media (prefers-reduced-motion: reduce) { .link-button span:last-child { transition: none; } }
+</style>

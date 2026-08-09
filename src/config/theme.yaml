@@ -1,0 +1,18 @@
+colors:
+  background: "#ffffff"
+  foreground: "#24292f"
+  accent: "#286090"
+  notation: "#286090"
+typography:
+  baseSize: 16
+  lineHeight: 1.55
+layout:
+  maxWidth: 1100
+  profileColumn: 250
+spacing:
+  section: 52
+  item: 20
+breakpoints:
+  wide: 900
+media:
+  aspectRatio: "16/9"

@@ -1,0 +1,33 @@
+name: Haoxi Ran
+tagline: M.S. Robotics @ Carnegie Mellon University
+description: M.S. Robotics @ Carnegie Mellon University
+canonicalUrl: https://haoxiran.com
+email: ranhaoxi@gmail.com
+links:
+  - label: GitHub
+    url: https://github.com/hancyran
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=8NyaaTgAAAAJ&hl=en
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/haoxi-ran/
+  - label: Twitter
+    url: https://twitter.com/HancyRan
+navigation:
+  - label: Home
+    href: /
+  - label: Publications
+    href: /#publications
+  - label: Experience
+    href: /#experience
+  - label: CV
+    href: /media/documents/curriculum-vitae.pdf
+sectionOrder:
+  - projects
+  - publications
+  - education
+  - experience
+  - awards
+  - teaching
+  - services
+  - talks
+  - qualifications

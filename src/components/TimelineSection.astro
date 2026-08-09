@@ -1,0 +1,38 @@
+---
+interface TimelineEntry { id: string; data: { title: string; date?: string | undefined; endDate?: string | undefined; [key: string]: unknown } }
+
+interface Props { title: string; id: string; entries: TimelineEntry[]; }
+const { title, id, entries } = Astro.props;
+const detailKeys = ["institution", "qualification", "organization", "role", "issuer", "result", "event", "location"];
+const detailFor = (entry: TimelineEntry) => detailKeys.map((key) => entry.data[key]).filter((value): value is string => typeof value === "string").join(" · ");
+---
+
+<section class="timeline section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="section-heading">
+    <p class="section-index">CV</p>
+    <h2 id={`${id}-title`}>{title}</h2>
+  </div>
+  <ol>
+    {entries.map((entry) => (
+      <li>
+        <p class="date">{entry.data.date?.slice(0, 4) ?? "—"}{entry.data.endDate && `–${entry.data.endDate.slice(0, 4)}`}</p>
+        <div><h3>{entry.data.title}</h3><p>{detailFor(entry)}</p></div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .timeline { border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-5); grid-template-columns: var(--profile-column) minmax(0, 1fr); padding-block: var(--space-4); }
+  .section-index { color: var(--color-accent); font-size: var(--step--2); font-weight: 700; letter-spacing: .1em; margin: 0 0 var(--space-1); text-transform: uppercase; }
+  h2 { font-size: var(--step-2); margin: 0; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; gap: var(--space-3); grid-template-columns: 7rem minmax(0, 1fr); padding-block: var(--space-2); }
+  li:first-child { padding-block-start: 0; }
+  li + li { border-top: 1px solid var(--color-rule); }
+  h3 { font-family: var(--font-sans); font-size: var(--step-0); margin: 0 0 var(--space-1); }
+  p { color: var(--color-muted); margin: 0; }
+  .date { font-family: var(--font-sans); font-size: var(--step--1); }
+  @media (max-width: 56.249rem) { .timeline { grid-template-columns: 1fr; } }
+  @media (max-width: 35rem) { li { grid-template-columns: 1fr; gap: var(--space-1); } }
+</style>
