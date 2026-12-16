@@ -3,6 +3,25 @@ gems:
   - jemoji
   - jekyll-paginate
 
+# The branch-based Pages build should only process the Jekyll site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - dist
+  - src
+  - public
+  - scripts
+  - tests
+  - docs
+  - astro.config.mjs
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - tsconfig.json
+  - test-results
+  - playwright-report
+
 # Site settings
 title: Haoxi Ran
 description: > # this means to ignore newlines until "email:"
@@ -23,8 +42,8 @@ author_image: "/assets/images/portrait.jpg"
 
 paginate:	10
 
-url: "https://hancyran.github.io/" # the base hostname & protocol for your site
-baseurl: "https://hancyran.github.io/"
+url: "https://ranhaoxi.com"
+baseurl: ""
 #used to display twitter cards
 twitter_handle: '@HancyRan'
 
